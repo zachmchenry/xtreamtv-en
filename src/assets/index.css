@@ -1,0 +1,327 @@
+/* Base Reset for 10-foot TV UI */
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: #0d1117;
+  color: #e8eaed;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 24px;
+  overflow: hidden;
+}
+
+#video-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background-color: #000000;
+  display: none;
+}
+
+#video-player.active {
+  display: block;
+}
+
+#app {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  z-index: 10;
+  display: flex;
+  background-color: transparent;
+}
+
+/* High-Contrast Universal Focus System (D21) */
+.focusable {
+  outline: none;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+/* General Focused Ring for all interactive elements */
+.focusable.focused,
+.focusable:focus {
+  outline: none;
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 4px #3b82f6, 0 0 20px rgba(59, 130, 246, 0.7);
+  z-index: 40;
+}
+
+/* Button & Action Card Focus Highlight */
+button.focusable.focused,
+button.focusable:focus,
+.main-section-card.focused,
+.continue-card.focused,
+.recent-card.focused {
+  background-color: #1e3a5f !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 4px #3b82f6, 0 0 24px rgba(59, 130, 246, 0.85);
+}
+
+/* Input Form Focus Highlight */
+input.focusable.focused,
+input.focusable:focus {
+  border-color: #60a5fa !important;
+  background-color: #161b22 !important;
+  box-shadow: 0 0 0 4px #3b82f6, 0 0 20px rgba(59, 130, 246, 0.7);
+}
+
+/* Sidebar Navigation Items Focus */
+.sidebar-nav-btn.focused {
+  background-color: #1e3a5f !important;
+  border-left-color: #60a5fa !important;
+  color: #ffffff !important;
+}
+
+/* List Items Focus (High-contrast row) */
+.list-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-radius: 8px;
+  border-left: 4px solid transparent;
+  background-color: transparent;
+  color: #8b949e;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.list-item-row.focused, .list-item-row.focus-row {
+  background-color: #1e3a5f !important;
+  border-left-color: #60a5fa !important;
+  color: #ffffff !important;
+}
+
+.list-item-left {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.list-item-icon {
+  margin-right: 14px;
+}
+
+.list-item-title {
+  font-size: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-item-badge {
+  color: #f59e0b;
+  font-size: 20px;
+}
+
+/* Poster Cards Scale & Glow Focus */
+.poster-card.focused, .poster-card.focus-card {
+  transform: scale(1.08);
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 4px #3b82f6, 0 0 24px rgba(59, 130, 246, 0.9);
+  z-index: 40;
+}
+
+.poster-card.focused .poster-title-overlay {
+  display: block !important;
+}
+
+/* Chips Focus Highlight */
+.ui-chip.focused {
+  border-color: #60a5fa !important;
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 4px #3b82f6, 0 0 16px rgba(59, 130, 246, 0.7);
+}
+
+/* Full Screen Player OSD Overlay */
+.player-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 300ms ease;
+}
+
+.player-overlay.hidden-osd {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 300ms ease, visibility 300ms ease;
+}
+
+.osd-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 40px 60px;
+  box-sizing: border-box;
+  background: linear-gradient(to bottom, rgba(13, 17, 23, 0.9) 0%, transparent 20%, transparent 75%, rgba(13, 17, 23, 0.95) 100%);
+}
+
+.osd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.osd-title {
+  font-size: 38px;
+  font-weight: bold;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.osd-badge {
+  font-size: 18px;
+  font-weight: bold;
+  background: #3b82f6;
+  color: #ffffff;
+  padding: 6px 16px;
+  border-radius: 6px;
+}
+
+.translucent-channel-list {
+  position: absolute;
+  top: 100px;
+  left: 60px;
+  width: 400px;
+  max-height: 800px;
+  background: rgba(22, 27, 34, 0.92);
+  border: 1px solid #2a313c;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+}
+
+.translucent-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #3b82f6;
+  margin: 0 0 12px 0;
+}
+
+.translucent-items {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.translucent-item {
+  padding: 12px 16px;
+  font-size: 20px;
+  color: #e8eaed;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.translucent-item.active {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+.osd-bottom {
+  display: flex;
+  flex-direction: column;
+}
+
+.osd-epg {
+  display: flex;
+  flex-direction: column;
+  font-size: 22px;
+  color: #e8eaed;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  margin-bottom: 16px;
+}
+
+.epg-now {
+  font-weight: 600;
+  color: #3b82f6;
+  margin-bottom: 6px;
+}
+
+.epg-next {
+  color: #8b949e;
+}
+
+.osd-seek-bar {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.ghost-seek-indicator {
+  font-size: 22px;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  margin-bottom: 8px;
+}
+
+.seek-progress-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.seek-progress-fill {
+  height: 100%;
+  background: #3b82f6;
+  border-radius: 4px;
+}
+
+.player-footer {
+  display: flex;
+  font-size: 20px;
+}
+
+.key-item {
+  display: flex;
+  align-items: center;
+  color: #e8eaed;
+  margin-right: 24px;
+}
+
+.key-badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-right: 8px;
+}
+
+.key-red { background-color: #ef4444; }
+.key-green { background-color: #10b981; }
+.key-yellow { background-color: #f59e0b; color: #000; }
+.key-blue { background-color: #3b82f6; }
+
+.hidden {
+  display: none !important;
+}

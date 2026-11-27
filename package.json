@@ -1,0 +1,43 @@
+{
+  "name": "xtreamtv-en",
+  "version": "1.0.5-en.3",
+  "description": "Xtream Codes IPTV module for TizenBrew (English translation of tizenbrew-xtreamtv 1.0.5)",
+  "main": "dist/app.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "packageType": "app",
+  "appName": "Xtream TV (EN)",
+  "appPath": "dist/index.html",
+  "files": [
+    "dist",
+    "src",
+    "scripts",
+    "package.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keys": [
+    "ColorF0Red",
+    "ColorF1Green",
+    "ColorF2Yellow",
+    "ColorF3Blue",
+    "MediaPlayPause",
+    "MediaStop",
+    "ChannelUp",
+    "ChannelDown",
+    "MediaPlay",
+    "MediaPause"
+  ],
+  "keywords": [
+    "iptv",
+    "xtream",
+    "tizen",
+    "tizenbrew"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "hls.js": "^1.6.16"
+  }
+}
